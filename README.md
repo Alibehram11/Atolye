@@ -1,40 +1,87 @@
-# Robotik Atölyesi Envanter Yönetim Sistemi
+# Robotik Atolyesi Envanter Yonetim Sistemi
 
-Bu sistem, robotik atölyesi için yerel ağda çalışan bir envanter yönetim ve talep takip uygulamasıdır.
+Bu proje, robotik atolyesi icin hazirlanmis yerel ag odakli bir envanter ve talep takip uygulamasidir. Ogrenciler parcalari arayabilir, sepete ekleyebilir ve talep olusturabilir. Admin paneli ise talepleri onaylamak veya reddetmek icin kullanilir.
 
-## Kurulum Adımları
+## Ozellikler
 
-1. Python 3.8+ yüklü olduğundan emin olun.
+- Urun arama ve kategoriye gore envanter takibi
+- Sepet uzerinden parca talebi olusturma
+- Admin panelinde talep onaylama veya reddetme
+- SQLite veritabani
+- Excel dosyasindan urun import etme
+- Ortam degiskenleriyle admin sifresi ve Flask secret key ayarlama
 
-2. Gerekli paketleri yükleyin:
-   ```
-   pip install -r requirements.txt
-   ```
+## Kurulum
 
-3. Excel dosyasını hazırlayın: `inventory.xlsx` adında bir dosya oluşturun. Sütunlar: name, description, quantity, category.
+Python 3.8 veya daha yeni bir surum kullanin.
 
-4. Veritabanını başlatın ve Excel'den veriyi aktarın:
-   ```
-   python import_excel.py
-   ```
+Bagimliliklari yukleyin:
 
-5. Uygulamayı çalıştırın:
-   ```
-   python app.py
-   ```
+```powershell
+pip install -r requirements.txt
+```
 
-6. Tarayıcıda http://localhost:5000 adresine gidin.
+Ornek ortam dosyasini kopyalayin:
 
-## Kullanım
+```powershell
+copy .env.example .env
+```
 
-- Ana sayfada ürünleri arayın ve sepete ekleyin.
-- Sepetten talep formunu doldurun.
-- Admin paneli için /admin'e gidin, şifre: admin123.
+`.env` dosyasindaki degerleri degistirin:
 
-## Özellikler
+```text
+ATOLYE_SECRET_KEY=uzun-rastgele-bir-secret-key
+ATOLYE_ADMIN_PASSWORD=guclu-bir-admin-sifresi
+ATOLYE_DEBUG=false
+```
 
-- Ürün arama ve sepet sistemi.
-- Talep formu.
-- Admin paneli ile talep onay/red.
-- SQLite veritabanı.
-- Excel import.
+Guvenli secret key uretmek icin:
+
+```powershell
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Excel dosyasindan veri aktarmak isterseniz `inventory.xlsx` dosyasini su sutunlarla hazirlayin:
+
+```text
+name, description, quantity, category
+```
+
+Ardindan import scriptini calistirin:
+
+```powershell
+python import_excel.py
+```
+
+Uygulamayi baslatin:
+
+```powershell
+python app.py
+```
+
+Tarayicida acin:
+
+```text
+http://localhost:5000
+```
+
+## Admin Girisi
+
+Admin paneli:
+
+```text
+http://localhost:5000/admin
+```
+
+Admin sifresi repoda tutulmaz. Ilk calistirmadan once `ATOLYE_ADMIN_PASSWORD` degerini `.env` dosyasinda veya sistem ortam degiskenlerinde ayarlayin.
+
+## Guvenlik Notlari
+
+- Varsayilan admin sifresi yoktur.
+- Flask `SECRET_KEY` repoda tutulmaz.
+- `.env` dosyasi gercek sifreler icin kullanilmali ve Git'e eklenmemelidir.
+- `debug=True` sadece yerel gelistirme icin kullanilmalidir. Canli veya okul aginda `ATOLYE_DEBUG=false` kullanin.
+
+## Proje Durumu
+
+Bu repo, robotik atolyesi icin temel envanter ve talep akisini gosteren Flask tabanli bir prototiptir. Sonraki iyi adimlar kullanici rolleri, parola hashleme, testler ve ekran goruntuleri eklemektir.
