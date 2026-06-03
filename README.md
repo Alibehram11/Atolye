@@ -1,87 +1,123 @@
 # Robotik Atolyesi Envanter Yonetim Sistemi
 
-Bu proje, robotik atolyesi icin hazirlanmis yerel ag odakli bir envanter ve talep takip uygulamasidir. Ogrenciler parcalari arayabilir, sepete ekleyebilir ve talep olusturabilir. Admin paneli ise talepleri onaylamak veya reddetmek icin kullanilir.
+Flask inventory and request tracker for a robotics workshop.
 
-## Ozellikler
+## Problem
 
-- Urun arama ve kategoriye gore envanter takibi
-- Sepet uzerinden parca talebi olusturma
-- Admin panelinde talep onaylama veya reddetme
-- SQLite veritabani
-- Excel dosyasindan urun import etme
-- Ortam degiskenleriyle admin sifresi ve Flask secret key ayarlama
+Robotics workshops often share Arduino boards, sensors, motors, cables, and tools across many student projects. Without a simple request and approval flow, parts can be lost, over-requested, or tracked manually.
 
-## Kurulum
+## Solution
 
-Python 3.8 veya daha yeni bir surum kullanin.
+This project provides a local web app for managing workshop inventory and student requests:
 
-Bagimliliklari yukleyin:
+- Students can search products and add parts to a cart.
+- Requests include student and project details.
+- Admin users can approve or reject requests.
+- Approved requests reduce stock counts.
+- Inventory can be imported from Excel.
+- Admin password and Flask secret key are configured through environment variables, not hard-coded credentials.
+
+## Tech Stack
+
+- Python
+- Flask
+- Flask-SQLAlchemy
+- SQLite
+- pandas / openpyxl for Excel import
+- python-dotenv for local configuration
+
+## Setup
+
+Use Python 3.8 or newer.
+
+Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Ornek ortam dosyasini kopyalayin:
+Copy the example environment file:
 
 ```powershell
 copy .env.example .env
 ```
 
-`.env` dosyasindaki degerleri degistirin:
+Edit `.env` before running:
 
 ```text
-ATOLYE_SECRET_KEY=uzun-rastgele-bir-secret-key
-ATOLYE_ADMIN_PASSWORD=guclu-bir-admin-sifresi
+ATOLYE_SECRET_KEY=use-a-long-random-secret-key
+ATOLYE_ADMIN_PASSWORD=use-a-strong-admin-password
 ATOLYE_DEBUG=false
 ```
 
-Guvenli secret key uretmek icin:
+Generate a strong secret key:
 
 ```powershell
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Excel dosyasindan veri aktarmak isterseniz `inventory.xlsx` dosyasini su sutunlarla hazirlayin:
+Prepare `inventory.xlsx` with these columns if you want to import inventory:
 
 ```text
 name, description, quantity, category
 ```
 
-Ardindan import scriptini calistirin:
+Import Excel data:
 
 ```powershell
 python import_excel.py
 ```
 
-Uygulamayi baslatin:
+Run the app:
 
 ```powershell
 python app.py
 ```
 
-Tarayicida acin:
+Open:
 
 ```text
 http://localhost:5000
 ```
 
-## Admin Girisi
+## Admin
 
-Admin paneli:
+Admin panel:
 
 ```text
 http://localhost:5000/admin
 ```
 
-Admin sifresi repoda tutulmaz. Ilk calistirmadan once `ATOLYE_ADMIN_PASSWORD` degerini `.env` dosyasinda veya sistem ortam degiskenlerinde ayarlayin.
+The admin password is not stored in the repository. Set `ATOLYE_ADMIN_PASSWORD` in `.env` or system environment variables before the first run.
 
-## Guvenlik Notlari
+## Verification
 
-- Varsayilan admin sifresi yoktur.
-- Flask `SECRET_KEY` repoda tutulmaz.
-- `.env` dosyasi gercek sifreler icin kullanilmali ve Git'e eklenmemelidir.
-- `debug=True` sadece yerel gelistirme icin kullanilmalidir. Canli veya okul aginda `ATOLYE_DEBUG=false` kullanin.
+- Run `python app.py` and open `http://localhost:5000`.
+- Confirm products appear after the database is created or Excel import is run.
+- Submit a test request from the cart flow.
+- Log into `/admin` with the password from `.env`.
+- Approve a request and confirm stock decreases.
 
-## Proje Durumu
+## Demo / Evidence
 
-Bu repo, robotik atolyesi icin temel envanter ve talep akisini gosteren Flask tabanli bir prototiptir. Sonraki iyi adimlar kullanici rolleri, parola hashleme, testler ve ekran goruntuleri eklemektir.
+- Demonstrates a real robotics-workshop workflow: inventory search, part request, admin approval, and stock update.
+- Uses `.env.example` so default credentials are not published.
+- Public roadmap is tracked in GitHub Issues.
+
+## Security Notes
+
+- There is no default admin password.
+- Flask `SECRET_KEY` is not stored in source code.
+- Keep `.env` out of Git.
+- Use `ATOLYE_DEBUG=false` on shared networks or demos.
+
+## Roadmap
+
+- Add screenshots of the request and admin flows.
+- Add basic tests for request approval and stock updates.
+- Add password hashing and named admin users.
+- Add a short demo GIF for the profile README.
+
+## Status
+
+Working local prototype for robotics workshop inventory and request tracking. The next portfolio step is to add screenshots, tests, and a small release note.
